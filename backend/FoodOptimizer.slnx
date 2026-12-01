@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FoodOptimizer.Domain/FoodOptimizer.Domain.csproj" />
+    <Project Path="src/FoodOptimizer.Application/FoodOptimizer.Application.csproj" />
+    <Project Path="src/FoodOptimizer.Infrastructure/FoodOptimizer.Infrastructure.csproj" />
+    <Project Path="src/FoodOptimizer.Api/FoodOptimizer.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FoodOptimizer.Tests/FoodOptimizer.Tests.csproj" />
+  </Folder>
+</Solution>
