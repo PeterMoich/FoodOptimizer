@@ -1,0 +1,33 @@
+@baseUrl = https://localhost:7215
+
+### Sign in (demo user from appsettings.Development.json)
+# @name login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{ "username": "assessor", "password": "Assessor@2026" }
+
+###
+@token = {{login.response.body.token}}
+
+### Recipes
+GET {{baseUrl}}/api/recipes
+Authorization: Bearer {{token}}
+
+### Ingredients
+GET {{baseUrl}}/api/ingredients
+Authorization: Bearer {{token}}
+
+### Optimize with the stock in the database (expect maxPeopleFed = 12, 5 plans)
+POST {{baseUrl}}/api/optimize
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+### "What if" we had 4 olives?
+POST {{baseUrl}}/api/optimize
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "inventory": [ { "ingredientId": 2, "quantity": 4 } ] }
