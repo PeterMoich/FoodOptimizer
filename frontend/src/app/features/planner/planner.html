@@ -1,0 +1,85 @@
+<section class="intro">
+  <div>
+    <h1>What should we cook?</h1>
+    <p class="muted">
+      Finds every combination of dishes that feeds the most people without running out of any ingredient.
+    </p>
+  </div>
+  <button type="button" class="btn btn-primary" (click)="optimize()" [disabled]="optimizing()">
+    @if (optimizing()) {
+      Working…
+    } @else {
+      Find best combinations
+    }
+  </button>
+</section>
+
+@if (loadError(); as message) {
+  <div class="alert alert-error" role="alert">{{ message }}</div>
+}
+
+<div class="layout">
+  <aside>
+    <app-inventory-panel
+      [items]="stock()"
+      [modified]="isModified()"
+      [loading]="ingredients.isLoading()"
+      (quantityChange)="setQuantity($event)"
+      (resetAll)="resetStock()"
+    />
+  </aside>
+
+  <div class="content">
+    <section aria-live="polite">
+      @if (error(); as message) {
+        <div class="alert alert-error" role="alert">{{ message }}</div>
+      }
+
+      @if (result(); as r) {
+        <div class="card summary" [class.stale]="isStale()">
+          <div class="headline">
+            <span class="number">{{ r.maxPeopleFed }}</span>
+            <span>people fed at most</span>
+          </div>
+          <p class="muted">
+            @if (r.planCount === 0) {
+              Nothing can be made with this stock.
+            } @else if (r.planCount === 1) {
+              One combination reaches this.
+            } @else {
+              {{ r.planCount }} combinations tie for the best. They are listed with the least waste first.
+            }
+          </p>
+          @if (isStale()) {
+            <div class="alert alert-warn">You changed the stock. Run the search again to update these results.</div>
+          }
+        </div>
+
+        <div class="plans">
+          @for (plan of r.plans; track plan.rank) {
+            <app-plan-card [plan]="plan" />
+          }
+        </div>
+
+        @if (r.isTruncated) {
+          <p class="muted small">Only the first {{ r.planCount }} tied combinations are shown.</p>
+        }
+      } @else if (optimizing()) {
+        <div class="card muted">Working out the best combinations…</div>
+      }
+    </section>
+
+    <section class="recipes">
+      <h2>Recipes</h2>
+      <div class="recipe-grid">
+        @for (recipe of recipeList(); track recipe.id) {
+          <app-recipe-card [recipe]="recipe" />
+        } @empty {
+          @if (recipes.isLoading()) {
+            <p class="muted">Loading recipes…</p>
+          }
+        }
+      </div>
+    </section>
+  </div>
+</div>

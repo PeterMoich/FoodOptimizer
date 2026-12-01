@@ -1,0 +1,49 @@
+<div class="card">
+  <div class="head">
+    <h2>Stock</h2>
+    @if (modified()) {
+      <button type="button" class="btn btn-link" (click)="resetAll.emit()">Reset</button>
+    }
+  </div>
+  <p class="muted small">Try "what if" amounts here. Nothing is saved to the database.</p>
+
+  @if (loading()) {
+    <p class="muted">Loading ingredients…</p>
+  }
+
+  <ul>
+    @for (item of items(); track item.id) {
+      <li [class.changed]="item.quantity !== item.quantityAvailable">
+        <span class="name">
+          <span aria-hidden="true">{{ icon(item.name) }}</span>
+          {{ item.name }}
+          @if (item.quantity !== item.quantityAvailable) {
+            <span class="was">was {{ item.quantityAvailable }}</span>
+          }
+        </span>
+        <div class="stepper">
+          <button
+            type="button"
+            (click)="step(item, -1)"
+            [disabled]="item.quantity <= 0"
+            [attr.aria-label]="'One less ' + item.name"
+          >−</button>
+          <input
+            type="number"
+            min="0"
+            [max]="max"
+            [value]="item.quantity"
+            (change)="typed(item, $event)"
+            [attr.aria-label]="item.name + ' quantity'"
+          />
+          <button
+            type="button"
+            (click)="step(item, 1)"
+            [disabled]="item.quantity >= max"
+            [attr.aria-label]="'One more ' + item.name"
+          >+</button>
+        </div>
+      </li>
+    }
+  </ul>
+</div>

@@ -1,0 +1,40 @@
+@let p = plan();
+
+<article class="card" [class.best]="p.rank === 1">
+  <header>
+    <span class="rank">Option {{ p.rank }}</span>
+    @if (p.rank === 1) {
+      <span class="badge">Least waste</span>
+    }
+    <span class="fed">Feeds {{ p.peopleFed }}</span>
+  </header>
+
+  <ul class="dishes">
+    @for (dish of p.dishes; track dish.recipeId) {
+      <li>
+        <span class="emoji" aria-hidden="true">{{ icon(dish.icon) }}</span>
+        <strong>{{ dish.quantity }} × {{ dish.name }}</strong>
+        <span class="muted">feeds {{ dish.peopleFed }}</span>
+      </li>
+    }
+  </ul>
+
+  <details>
+    <summary>Ingredients used · {{ p.totalLeftover }} left over</summary>
+    <table>
+      <tbody>
+        @for (usage of p.ingredients; track usage.ingredientId) {
+          <tr>
+            <th scope="row">{{ usage.name }}</th>
+            <td class="bar-cell">
+              <div class="bar" role="img" [attr.aria-label]="usage.used + ' of ' + usage.available + ' used'">
+                <div class="fill" [style.width.%]="percentUsed(usage)"></div>
+              </div>
+            </td>
+            <td class="num">{{ usage.used }}/{{ usage.available }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </details>
+</article>

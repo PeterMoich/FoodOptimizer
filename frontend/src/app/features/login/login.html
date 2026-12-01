@@ -1,0 +1,60 @@
+<div class="auth-page">
+  <form class="card auth-card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="logo" aria-hidden="true">🍽️</div>
+    <h1>{{ mode() === 'login' ? 'Sign in' : 'Create an account' }}</h1>
+    <p class="muted">Find the dishes that feed the most people with what's in stock.</p>
+
+    <label for="username">Username</label>
+    <input id="username" formControlName="username" autocomplete="username" />
+    @if (form.controls.username.touched && form.controls.username.invalid) {
+      <span class="field-error">Enter a username of 3 to 50 characters.</span>
+    }
+
+    <label for="password">Password</label>
+    <div class="password-field">
+      <input
+        id="password"
+        [type]="showPassword() ? 'text' : 'password'"
+        formControlName="password"
+        [attr.autocomplete]="mode() === 'login' ? 'current-password' : 'new-password'"
+      />
+      <button
+        type="button"
+        class="toggle"
+        (click)="showPassword.set(!showPassword())"
+        [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+        [attr.aria-pressed]="showPassword()"
+      >
+        <i
+          class="fa-solid"
+          [class.fa-eye]="!showPassword()"
+          [class.fa-eye-slash]="showPassword()"
+          aria-hidden="true"
+        ></i>
+      </button>
+    </div>
+    @if (form.controls.password.touched && form.controls.password.invalid) {
+      <span class="field-error">
+        {{ mode() === 'register' ? 'Use at least 8 characters.' : 'Enter your password.' }}
+      </span>
+    }
+
+    @if (error(); as message) {
+      <div class="alert alert-error" role="alert">{{ message }}</div>
+    }
+
+    <button class="btn btn-primary btn-block" type="submit" [disabled]="busy()">
+      @if (busy()) {
+        Please wait…
+      } @else {
+        {{ mode() === 'login' ? 'Sign in' : 'Create account' }}
+      }
+    </button>
+
+    <button type="button" class="btn btn-link" (click)="toggleMode()">
+      {{ mode() === 'login' ? 'New here? Create an account' : 'Already have an account? Sign in' }}
+    </button>
+
+    <p class="hint muted small">Demo account: <code>DemoUser</code> / <code>Demo&#64;2026</code></p>
+  </form>
+</div>
